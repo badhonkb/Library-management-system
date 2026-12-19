@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% set heading = 'Register' if registering else 'Log in' %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+<section class="panel auth-panel" aria-labelledby="auth-heading">
+    <h1 id="auth-heading">{{ heading }}</h1>
+    {% if errors.login %}<p class="notice error" role="alert">{{ errors.login }}</p>{% endif %}
+    <form class="fields" method="post" novalidate>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="field">
+            <label for="username">Username</label>
+            <input id="username" name="username" autocomplete="username" maxlength="80"
+                   value="{{ username }}" required
+                   {% if errors.username %}aria-invalid="true" aria-describedby="username-error"{% endif %}>
+            {% if errors.username %}<p class="field-error" id="username-error">{{ errors.username }}</p>{% endif %}
+        </div>
+        <div class="field">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" maxlength="256" required
+                   autocomplete="{{ 'new-password' if registering else 'current-password' }}"
+                   {% if errors.password %}aria-invalid="true" aria-describedby="password-error"{% endif %}>
+            {% if errors.password %}<p class="field-error" id="password-error">{{ errors.password }}</p>{% endif %}
+        </div>
+        <button class="button" type="submit">{{ heading }}</button>
+    </form>
+    <p class="auth-switch">
+        {% if registering %}
+            Already have an account? <a href="{{ url_for('auth.login') }}">Log in</a>
+        {% else %}
+            New here? <a href="{{ url_for('auth.register') }}">Register</a>
+        {% endif %}
+    </p>
+</section>
+{% endblock %}

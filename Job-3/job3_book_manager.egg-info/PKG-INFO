@@ -1,0 +1,8 @@
+Metadata-Version: 2.4
+Name: job3-book-manager
+Version: 1.0.0
+Summary: A Flask and MySQL book catalog for Job 3
+Requires-Python: >=3.10
+Requires-Dist: Flask[dotenv]<4,>=3.1
+Requires-Dist: Flask-WTF<2,>=1.2
+Requires-Dist: mysql-connector-python<10,>=9.2

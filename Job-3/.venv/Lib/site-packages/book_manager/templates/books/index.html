@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}Books{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <h1>Books</h1>
+    <a class="button" href="{{ url_for('books.add') }}">Add book</a>
+</div>
+<form class="search" method="get" action="{{ url_for('books.index') }}" role="search">
+    <label for="q" class="visually-hidden">Search by title or author</label>
+    <input type="search" name="q" id="q" value="{{ search }}" placeholder="Search by title or author">
+    <button type="submit" class="button secondary">Search</button>
+    {% if search %}<a href="{{ url_for('books.index') }}">Clear</a>{% endif %}
+</form>
+{% if books %}
+    <div class="table-panel" tabindex="0" role="region" aria-label="Book list">
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Title</th>
+                    <th scope="col">Author</th>
+                    <th scope="col">Description</th>
+                    <th scope="col" class="number">Pages</th>
+                    <th scope="col" class="number">Quantity</th>
+                    <th scope="col">Added by</th>
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for book in books %}
+                    <tr>
+                        <th scope="row">{{ book.title }}</th>
+                        <td>{{ book.author }}</td>
+                        <td class="description">{{ book.description or '—' }}</td>
+                        <td class="number">{{ book.page_count }}</td>
+                        <td class="number">{{ book.quantity }}</td>
+                        <td>{{ book.added_by_name }}</td>
+                        <td>
+                            <div class="row-actions">
+                                <a href="{{ url_for('books.edit', book_id=book.id) }}">Edit</a>
+                                <form method="post" action="{{ url_for('books.delete', book_id=book.id) }}"
+                                      onsubmit="return confirm('Delete this book?')">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <button class="text-button danger" type="submit">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% elif search %}
+    <p class="panel empty" role="status">No books match your search.</p>
+{% else %}
+    <p class="panel empty" role="status">No books have been added yet.</p>
+{% endif %}
+{% endblock %}

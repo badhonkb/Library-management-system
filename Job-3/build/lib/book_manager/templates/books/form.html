@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% set heading = 'Edit book' if editing else 'Add book' %}
+{% block title %}{{ heading }}{% endblock %}
+{% macro input_field(name, label, type='text', limit=None, minimum=None) %}
+<div class="field">
+    <label for="{{ name }}">{{ label }}</label>
+    <input type="{{ type }}" id="{{ name }}" name="{{ name }}" value="{{ form.get(name, '') }}" required
+           {% if limit %}maxlength="{{ limit }}"{% endif %}
+           {% if minimum is not none %}min="{{ minimum }}" max="2147483647" step="1"{% endif %}
+           {% if errors.get(name) %}aria-invalid="true" aria-describedby="{{ name }}-error"{% endif %}>
+    {% if errors.get(name) %}<p class="field-error" id="{{ name }}-error">{{ errors[name] }}</p>{% endif %}
+</div>
+{% endmacro %}
+{% block content %}
+<section class="panel form-panel" aria-labelledby="form-heading">
+    <h1 id="form-heading">{{ heading }}</h1>
+    <form class="fields" method="post" novalidate>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        {{ input_field('title', 'Title', limit=200) }}
+        {{ input_field('author', 'Author', limit=200) }}
+        <div class="field">
+            <label for="description">Description <span class="optional">(optional)</span></label>
+            <textarea id="description" name="description" rows="4" maxlength="5000"
+                      {% if errors.description %}aria-invalid="true" aria-describedby="description-error"{% endif %}>{{ form.get('description', '') }}</textarea>
+            {% if errors.description %}<p class="field-error" id="description-error">{{ errors.description }}</p>{% endif %}
+        </div>
+        <div class="field-row">
+            {{ input_field('page_count', 'Number of pages', 'number', minimum=1) }}
+            {{ input_field('quantity', 'Quantity', 'number', minimum=0) }}
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="button">{{ 'Save changes' if editing else 'Add book' }}</button>
+            <a href="{{ url_for('books.index') }}">Cancel</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

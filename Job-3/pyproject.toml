@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "job3-book-manager"
+version = "1.0.0"
+description = "A Flask and MySQL book catalog for Job 3"
+requires-python = ">=3.10"
+dependencies = [
+    "Flask[dotenv]>=3.1,<4",
+    "Flask-WTF>=1.2,<2",
+    "mysql-connector-python>=9.2,<10",
+]
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+include = ["book_manager"]
+namespaces = false
+
+[tool.setuptools.package-data]
+book_manager = ["schema.sql", "templates/*.html", "templates/*/*.html", "static/*.css"]
